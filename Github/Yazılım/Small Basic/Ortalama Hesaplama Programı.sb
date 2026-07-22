@@ -1,0 +1,21 @@
+textwindow.title = "Ortalama Hesaplama Programı"
+exit = false
+while exit = false
+    textwindow.writeline("Başlamak için start, çıkmak için exit yazın ")
+    start = textwindow.read()
+    if start = start then
+        textwindow.writeline("1. Sayıyı Girin ")
+        s1 = textwindow.readnumber()
+        textwindow.writeline("2. Sayıyı Girin ")
+        s2 = textwindow.readnumber()
+        textwindow.writeline("3. Sayıyı Girin ")
+        s3 = textwindow.readnumber()
+        kontrol = s1 + s2 + s3
+        textwindow.writeline("Ortalama: " + (kontrol / 2))
+    elseif start = exit then
+        exit = true
+    else
+        textwindow.writeline("Hata: Geçersiz Seçim Yaptınız")
+    endif
+endwhile
+        

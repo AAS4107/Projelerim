@@ -1,0 +1,5 @@
+print("---Vücut Kitle Endeksi (VKİ) Hesaplayicisina Hoş Geldiniz!---")
+boy = float(input("Boyun kaç metre? (Lütfen 1.75 gibi girin) "))
+kilo = float(input("Kaç kilosun? (Lütfen 48.5 gibi girin) "))
+vki = kilo / (boy * boy)
+print("Vücut kitle endeksin " + str(vki) + ".")

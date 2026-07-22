@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yemek Sipariş Sitesi</title>
+</head>
+<body>
+    <h2>Yemek Sipariş Sitesi</h2>
+    <p>Lütfen ilgileri eksiksiz doldurun<p>
+    <p>Yemekler:</p>
+    <ul>
+        <li>İskender</li>
+        <li>Döner</li>
+        <li>Hamburger</li>
+        <li>Pizza</li>
+    </ul>
+    <form action="https://formspree.io/f/mvzylgwz" method="POST">
+        <label>Yemeğinizi Seçin</label>
+        <select name="Yemek" required>
+            <option value="" disabled selected>Lütfen Seçiniz</option>
+            <option>İskender</option>
+            <option>Döner</option>
+            <option>Hamburger</option>
+            <option>Pizza</option>
+        </select>
+        <br>
+        <label>Adınız Soyadınız:</label>
+        <br>
+        <input type="text" name="Adı Soyadı" placeholder="Ali Arda Sütcüler" required>
+        <br>
+        <label>Telefon Numaranız:</label>
+        <br>
+        <input type="number" name="Telefon Numarası" placeholder="1234567890" required>
+        <br>
+        <label>Mail Adresiniz:</label>
+        <br>
+        <input type="email" name="Mail Adresi" placeholder="ornek@mail.com" required>
+        <br>
+        <label>Konumunuz:</label>
+        <br>
+        <input type="text" name="Konumu" placeholder="Ornek Mahallesi, Ornek Caddesi, Ornek Sitesi, Gölcük/Kocaeli" required>
+        <br>
+        <button type="submit">Sipariş Ver</button>
+    </form>
+<body>
+    

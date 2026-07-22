@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Benim Özgeçmişim</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #e0f2fe;
+            margin: 40px;
+        }
+        h1 {
+            color: #0000ff;
+        }
+        .gunluk-kutusu {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #ccc;
+        }
+        .gunluk-kutusu:target {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Benim Özgeçmişim</h1>
+    
+    <p><strong>Özet:</strong> 2015 doğumluyum, şu an 10 yaşındayım ve 4. sınıftayım. Yarışmaları ve kodlamayı seviyorum.</p>
+
+    <h3>Yıl Seçiniz:</h3>
+
+    <select onchange="if(this.value) window.location.href=this.value;">
+        <option value="">Seçiniz...</option>
+        <option value="#yil1">1 Yaş</option>
+        <option value="#yil2">2 Yaş</option>
+        <option value="#yil3">3 Yaş</option>
+        <option value="#yil4">4 Yaş</option>
+        <option value="#yil5">5 Yaş</option>
+        <option value="#yil6">6 Yaş</option>
+        <option value="#yil7">7 Yaş</option>
+        <option value="#yil8">8 Yaş (2. Sınıf)</option>
+        <option value="#yil9">9 Yaş (3. Sınıf)</option>
+        <option value="#yil10">10 Yaş (4. Sınıf - Şu an)</option>
+    </select>
+
+    <p id="yil1" class="gunluk-kutusu"><strong>1 Yaş:</strong> Yürümeye başladım.</p>
+    <p id="yil2" class="gunluk-kutusu"><strong>2 Yaş:</strong> Konuşmayı öğrendim.</p>
+    <p id="yil3" class="gunluk-kutusu"><strong>3 Yaş:</strong> Kreşe başladım.</p>
+    <p id="yil4" class="gunluk-kutusu"><strong>4 Yaş:</strong> Oyunlar oynadım ve yeni şeyler keşfettim.</p>
+    <p id="yil5" class="gunluk-kutusu"><strong>5 Yaş:</strong> Anaokuluna başladım.</p>
+    <p id="yil6" class="gunluk-kutusu"><strong>6 Yaş:</strong> İlkokula hazırlık yaptım.</p>
+    <p id="yil7" class="gunluk-kutusu"><strong>7 Yaş:</strong> İlkokula başladım.</p>
+    <p id="yil8" class="gunluk-kutusu"><strong>8 Yaş (2. Sınıf):</strong> Okulistik sınavlarının 7 tanesinden toplam sadece 1 yanlış çıkardım!</p>
+    <p id="yil9" class="gunluk-kutusu"><strong>9 Yaş (3. Sınıf):</strong> Spelling Bee yarışmasında 3. oldum ve Scratch Gebze yarışmasına katıldım.</p>
+    <p id="yil10" class="gunluk-kutusu"><strong>10 Yaş (4. Sınıf - Şu an):</strong> BOOKR yarışmasında 3. oldum.</p>
+
+</body>
+</html>

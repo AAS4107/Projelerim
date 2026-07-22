@@ -1,0 +1,123 @@
+GraphicsWindow.Title = "Small Basic Flappy Bird"
+GraphicsWindow.Width = 600
+GraphicsWindow.Height = 400
+GraphicsWindow.BackgroundColor = "LightBlue"
+GraphicsWindow.CanResize = "False"
+
+GraphicsWindow.KeyDown = TusBasildi
+
+Kus_Y = 150         
+Yercekimi = 0.4     
+Hiz = 0             
+ZiplamaGucu = -6    
+
+Boru_X = 600        
+Boru_Gapis = 120    
+Boru_Genislik = 60  
+Boru_Hiz = 4        
+Skor = 0
+
+' Geri sayım için sayaç değişkeni (Yaklaşık 180 döngü = 3 saniye)
+Sayac = 180
+
+GraphicsWindow.BrushColor = "Yellow"
+Kus = Shapes.AddEllipse(30, 30)
+
+BoruYuksekligiSec()
+
+GraphicsWindow.BrushColor = "Green"
+UstBoru = Shapes.AddRectangle(Boru_Genislik, Boru_Ust_Yukseklik)
+AltBoru = Shapes.AddRectangle(Boru_Genislik, 400 - Boru_Alt_Y)
+
+GraphicsWindow.FontSize = 20
+GraphicsWindow.BrushColor = "Black"
+SkorYazisi = Shapes.AddText("Skor: 0")
+Shapes.Move(SkorYazisi, 10, 10)
+
+GraphicsWindow.FontSize = 50
+GraphicsWindow.BrushColor = "Red"
+GeriSayimYazisi = Shapes.AddText("3")
+Shapes.Move(GeriSayimYazisi, 280, 150)
+
+Shapes.Move(Kus, 100, Kus_Y)
+Shapes.Move(UstBoru, Boru_X, 0)
+Shapes.Move(AltBoru, Boru_X, Boru_Alt_Y)
+
+' --- TEK VE KARARLI OYUN DÖNGÜSÜ ---
+While "True"
+  
+  ' Geri sayım devam ediyorsa sadece sayıları ekrana bas
+  If Sayac > 0 Then
+    Sayac = Sayac - 1
+    
+    If Sayac > 120 Then
+      Shapes.SetText(GeriSayimYazisi, "3")
+    ElseIf Sayac > 60 Then
+      Shapes.SetText(GeriSayimYazisi, "2")
+    ElseIf Sayac > 0 Then
+      Shapes.SetText(GeriSayimYazisi, "1")
+    EndIf
+    
+  Else
+    ' Geri sayım bittiyse yazıyı kaldır ve oyunu oynat
+    If GeriSayimYazisi <> "" Then
+      Shapes.Remove(GeriSayimYazisi)
+      GeriSayimYazisi = "" ' Hafızadan temizle
+    EndIf
+    
+    ' 1. KUŞ FİZİĞİ
+    Hiz = Hiz + Yercekimi  
+    Kus_Y = Kus_Y + Hiz    
+    Shapes.Move(Kus, 100, Kus_Y)
+    
+    If Kus_Y > 370 Or Kus_Y < 0 Then
+      OyunBitti()
+    EndIf
+    
+    ' 2. BORU HAREKETLERİ
+    Boru_X = Boru_X - Boru_Hiz
+    Shapes.Move(UstBoru, Boru_X, 0)
+    Shapes.Move(AltBoru, Boru_X, Boru_Alt_Y)
+    
+    If Boru_X < -Boru_Genislik Then
+      Boru_X = 600
+      BoruYuksekligiSec()
+      
+      Shapes.Remove(UstBoru)
+      Shapes.Remove(AltBoru)
+      GraphicsWindow.BrushColor = "Green"
+      UstBoru = Shapes.AddRectangle(Boru_Genislik, Boru_Ust_Yukseklik)
+      AltBoru = Shapes.AddRectangle(Boru_Genislik, 400 - Boru_Alt_Y)
+      
+      Skor = Skor + 1
+      Shapes.SetText(SkorYazisi, "Skor: " + Skor)
+    EndIf
+    
+    ' 3. ÇARPIŞMA KONTROLÜ
+    If (Boru_X < 130 And Boru_X + Boru_Genislik > 100) Then
+      If (Kus_Y < Boru_Ust_Yukseklik Or Kus_Y + 30 > Boru_Alt_Y) Then
+        OyunBitti()
+      EndIf
+    EndIf
+    
+  EndIf
+  
+  Program.Delay(16) ' Sabit 60 FPS akış
+EndWhile
+
+Sub TusBasildi
+  ' Sadece geri sayım bittiyse zıplamaya izin ver
+  If GraphicsWindow.LastKey = "Space" And Sayac <= 0 Then
+    Hiz = ZiplamaGucu 
+  EndIf
+EndSub
+
+Sub BoruYuksekligiSec
+  Boru_Ust_Yukseklik = Math.GetRandomNumber(180) + 40 
+  Boru_Alt_Y = Boru_Ust_Yukseklik + Boru_Gapis
+EndSub
+
+Sub OyunBitti
+  GraphicsWindow.ShowMessage("Oyun Bitti! Toplam Skorun: " + Skor, "Oyun Bitti")
+  Program.End() 
+EndSub

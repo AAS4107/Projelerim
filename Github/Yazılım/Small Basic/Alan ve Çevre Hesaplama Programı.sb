@@ -1,0 +1,23 @@
+textwindow.title = "Dörtgenlerin çevresini ve alanı hesaplama"
+textwindow.writeline("Çevreyi hesaplamak için Ç, alanı hesaplamak için de A yazın veya çıkmak için exit yazın ")
+secim = textwindow.read()
+exit = false
+while exit = false
+    if secim = "Ç" then
+        textwindow.writeline("İlk kenarı girin ")
+        k1 = textwindow.readnumber()
+        textwindow.writeline("İkinci kenarı girin ")
+        k2 = textwindow.readnumber()
+        textwindow.writeline("İşte sonuç " + ((k1 + k2) * 2))
+    elseif secim = "A" then
+        textwindow.writeline("İlk kenarı girin ")
+        k1 = textwindow.readnumber()
+        textwindow.writeline("İkinci kenarı girin ")
+        k2 = textwindow.readnumber()
+        textwindow.writeline("İşte sonuç " + (k1 * k2))
+    elseif secim = "exit" then
+        exit = true
+    else
+        textwindow.writeline("Hata: Geçersiz seçim yaptınız")
+    endif
+endwhile

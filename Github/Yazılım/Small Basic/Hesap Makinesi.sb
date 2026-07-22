@@ -1,0 +1,41 @@
+textwindow.title = "Hesap Makinesi"
+textwindow.writeline("1. Toplama, 2. Çıkarma 3. Çarpma, 4. Bölme")
+textwindow.writeline("Hangisini seçmek istersin (1/2/3/4) veya çıkmak için exit yazın ")
+secim = textwindow.read()
+exit = false
+while exit = false
+    if secim = 1 then
+        textwindow.writeline("1. sayıyı girin ")
+        s1 = textwindow.readnumber()
+        textwindow.writeline("2. sayıyı girin ")
+        s2 = textwindow.readnumber()
+        textwindow.writeline("İşte sonuç: " + (s1 + s2))
+    elseif secim = 2 then
+        textwindow.writeline("1. sayıyı girin ")
+        s1 = textwindow.readnumber()
+        textwindow.writeline("2. sayıyı girin ")
+        s2 = textwindow.readnumber()
+        textwindow.writeline("İşte sonuç: " + (s1 - s2))
+    elseif secim = 3 then
+        textwindow.writeline("1. sayıyı girin ")
+        s1 = textwindow.readnumber()
+        textwindow.writeline("2. sayıyı girin ")
+        s2 = textwindow.readnumber()
+        textwindow.writeline("İşte sonuç: " + (s1 * s2))
+    elseif secim = 4 then
+        textwindow.writeline("1. sayıyı girin ")
+        s1 = textwindow.readnumber()
+        textwindow.writeline("2. sayıyı girin ")
+        s2 = textwindow.readnumber()
+        if s2 <> 0 then
+            textwindow.writeline("İşte sonuç: " + (s1 / s2))
+        else
+            textwindow.writeline("Hata: Bir sayı 0'a bölünemez")
+        endif
+    elseif secim = "exit" then
+        exit = true
+    else
+        textwindow.writeline("Hata: Geçersiz seçim yaptınız")
+    endif
+endwhile
+                        

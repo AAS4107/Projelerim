@@ -1,0 +1,14 @@
+/Users/tugba/Desktop/Hesap Makinesi/bin/Debug/net10.0/Hesap Makinesi
+/Users/tugba/Desktop/Hesap Makinesi/bin/Debug/net10.0/Hesap Makinesi.deps.json
+/Users/tugba/Desktop/Hesap Makinesi/bin/Debug/net10.0/Hesap Makinesi.runtimeconfig.json
+/Users/tugba/Desktop/Hesap Makinesi/bin/Debug/net10.0/Hesap Makinesi.dll
+/Users/tugba/Desktop/Hesap Makinesi/bin/Debug/net10.0/Hesap Makinesi.pdb
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.GeneratedMSBuildEditorConfig.editorconfig
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.AssemblyInfoInputs.cache
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.AssemblyInfo.cs
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.csproj.CoreCompileInputs.cache
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.dll
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/refint/Hesap Makinesi.dll
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.pdb
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/Hesap Makinesi.genruntimeconfig.cache
+/Users/tugba/Desktop/Hesap Makinesi/obj/Debug/net10.0/ref/Hesap Makinesi.dll
